@@ -85,7 +85,7 @@ gradlePlugin {
     website = "https://github.com/kson-org/krossover"
     vcsUrl = "https://github.com/kson-org/krossover"
 
-    // The plugin jar is published under the plugin marker coordinates instead (see `mavenPublishing`)
+    // Otherwise java-gradle-plugin publishes its own marker at the coordinates mavenPublishing gives the jar
     isAutomatedPublishing = false
 
     plugins {

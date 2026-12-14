@@ -33,6 +33,8 @@ plugins {
 }
 ```
 
+Up to 1.0.8 the plugin id was `nl.ochagavia.krossover`, and packages were `nl.ochagavia.krossover.*`.
+
 Ensure Gradle can find plugins from Maven Central (`settings.gradle.kts`):
 
 ```kotlin
@@ -161,14 +163,16 @@ Ensure you have credentials for both in the `gradle.properties` of your Gradle u
 (`~/.gradle` by default):
 
 ```properties
-mavenCentralUsername=<your-username>
-mavenCentralPassword=<your-password>
+mavenCentralUsername=<token-username>
+mavenCentralPassword=<token-password>
 
 # GPG signing credentials
 signing.keyId=<your-key-id>
 signing.password=<your-passphrase>
 signing.secretKeyRingFile=<path-to-secring.gpg>
 ```
+
+Generate the token at https://central.sonatype.com/usertoken.
 
 To release:
 
