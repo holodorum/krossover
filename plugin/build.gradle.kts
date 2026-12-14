@@ -68,6 +68,7 @@ gradlePlugin.testSourceSets.add(functionalTestSourceSet)
 tasks.register("writeVersion") {
     val projectVersion = project.version
     val outDir = layout.buildDirectory.dir("generated/resources/version")
+    inputs.property("version", projectVersion.toString())
     outputs.dir(outDir)
     doLast {
         val file = outDir.get().asFile.resolve("version.properties")
@@ -84,6 +85,9 @@ gradlePlugin {
     website = "https://github.com/kson-org/krossover"
     vcsUrl = "https://github.com/kson-org/krossover"
 
+    // The plugin jar is published under the plugin marker coordinates instead (see `mavenPublishing`)
+    isAutomatedPublishing = false
+
     plugins {
         register("greetingsPlugin") {
             id = "org.kson.krossover"
@@ -95,19 +99,11 @@ gradlePlugin {
     }
 }
 
-publishing {
-    publications {
-        named<MavenPublication>("mavenJava") {
-            // Gradle resolves `id("org.kson.krossover")` through the plugin marker coordinates, so
-            // publishing the plugin jar under them makes a separate marker artifact unnecessary
-            groupId = "org.kson.krossover"
-            artifactId = "org.kson.krossover.gradle.plugin"
+mavenPublishing {
+    coordinates(groupId = "org.kson.krossover", artifactId = "org.kson.krossover.gradle.plugin")
 
-            pom {
-                name.set("Krossover Gradle Plugin")
-                description.set("Generate idiomatic bindings for your Kotlin library in any programming language")
-                url.set("https://github.com/kson-org/krossover")
-            }
-        }
+    pom {
+        name.set("Krossover Gradle Plugin")
+        description.set("Generate idiomatic bindings for your Kotlin library in any programming language")
     }
 }
