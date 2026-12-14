@@ -27,12 +27,17 @@ publishing {
                         name.set("Adolfo Ochagavía")
                         email.set("maven-central@adolfo.ochagavia.nl")
                     }
+                    developer {
+                        id.set("holodorum")
+                        name.set("Bart Dubbeldam")
+                        email.set("bartdubbeldam2000@gmail.com")
+                    }
                 }
 
                 scm {
-                    connection.set("scm:git:https://github.com/aochagavia/krossover.git")
-                    developerConnection.set("scm:git:git@github.com:aochagavia/krossover.git")
-                    url.set("https://github.com/aochagavia/krossover")
+                    connection.set("scm:git:https://github.com/kson-org/krossover.git")
+                    developerConnection.set("scm:git:git@github.com:kson-org/krossover.git")
+                    url.set("https://github.com/kson-org/krossover")
                 }
             }
         }
@@ -70,7 +75,7 @@ signing {
 }
 
 // Configure artifact
-group = "nl.ochagavia.krossover"
+group = "org.kson"
 version = "1.0.9-SNAPSHOT"
 
 // Configure java version

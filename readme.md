@@ -29,7 +29,7 @@ Add the plugin to your Gradle build (`build.gradle.kts`):
 
 ```kotlin
 plugins {
-    id("nl.ochagavia.krossover") version "<desired-version>"
+    id("org.kson.krossover") version "<desired-version>"
 }
 ```
 

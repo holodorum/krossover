@@ -11,10 +11,12 @@ dependencies {
 publishing {
     publications {
         named<MavenPublication>("mavenJava") {
+            artifactId = "krossover-shared-internals"
+
             pom {
                 name.set("Krossover Shared Internals")
                 description.set("Internal implementation details of Krossover. This package is not intended for direct use.")
-                url.set("https://github.com/aochagavia/krossover")
+                url.set("https://github.com/kson-org/krossover")
             }
         }
     }

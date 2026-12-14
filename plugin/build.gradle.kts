@@ -6,7 +6,7 @@ plugins {
 }
 
 dependencies {
-    implementation("nl.ochagavia.krossover:shared-internals:${rootProject.version}")
+    implementation("org.kson:krossover-shared-internals:${rootProject.version}")
 
     implementation(gradleApi())
     implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.10")
@@ -81,16 +81,16 @@ sourceSets.main {
 }
 
 gradlePlugin {
-    website = "https://github.com/aochagavia/krossover"
-    vcsUrl = "https://github.com/aochagavia/krossover"
+    website = "https://github.com/kson-org/krossover"
+    vcsUrl = "https://github.com/kson-org/krossover"
 
     plugins {
         register("greetingsPlugin") {
-            id = "nl.ochagavia.krossover"
+            id = "org.kson.krossover"
             displayName = "Krossover"
             description = "Generate idiomatic bindings for your Kotlin library in any programming language"
             tags = listOf("kotlin", "ffi", "codegen")
-            implementationClass = "nl.ochagavia.krossover.gradle.KrossoverPlugin"
+            implementationClass = "org.kson.krossover.gradle.KrossoverPlugin"
         }
     }
 }
@@ -98,12 +98,15 @@ gradlePlugin {
 publishing {
     publications {
         named<MavenPublication>("mavenJava") {
-            artifactId = "nl.ochagavia.krossover.gradle.plugin"
+            // Gradle resolves `id("org.kson.krossover")` through the plugin marker coordinates, so
+            // publishing the plugin jar under them makes a separate marker artifact unnecessary
+            groupId = "org.kson.krossover"
+            artifactId = "org.kson.krossover.gradle.plugin"
 
             pom {
                 name.set("Krossover Gradle Plugin")
                 description.set("Generate idiomatic bindings for your Kotlin library in any programming language")
-                url.set("https://github.com/aochagavia/krossover")
+                url.set("https://github.com/kson-org/krossover")
             }
         }
     }
