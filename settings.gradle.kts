@@ -14,8 +14,4 @@ includeBuild("ksp-processor") {
     }
 }
 
-includeBuild("plugin") {
-    dependencySubstitution {
-        substitute(module("org.kson.krossover:org.kson.krossover.gradle.plugin")).using(project(":"))
-    }
-}
+includeBuild("plugin")
